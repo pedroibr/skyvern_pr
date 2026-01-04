@@ -18,7 +18,10 @@ services:
       timeout: 5s
       retries: 5
   skyvern:
-    image: public.ecr.aws/skyvern/skyvern:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: skyvern-local:latest
     restart: on-failure
     env_file:
       - .env
@@ -26,6 +29,7 @@ services:
     ports:
       - 8000:8000
       - 9222:9222 # for cdp browser forwarding
+      - 6080:6080 # noVNC UI
     volumes:
       - ./artifacts:/data/artifacts
       - ./videos:/data/videos

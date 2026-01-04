@@ -303,7 +303,7 @@ async def loop_stream_vnc(vnc_channel: VncChannel) -> None:
             browser_address = browser_session.browser_address
 
             parsed_browser_address = urlparse(browser_address)
-            host = parsed_browser_address.hostname
+            host = parsed_browser_address.hostname or "localhost"
             vnc_url = f"ws://{host}:{vnc_channel.vnc_port}"
     else:
         raise Exception(f"{class_name} No browser session associated with vnc channel.")

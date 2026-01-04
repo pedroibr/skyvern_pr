@@ -55,6 +55,8 @@ export DISPLAY=:99
 Xvfb :99 -screen 0 1920x1080x16 &
 xvfb=$!
 
+/app/scripts/start_vnc_streaming.sh
+
 DISPLAY=:99 xterm 2>/dev/null &
 python run_streaming.py > /dev/null &
 

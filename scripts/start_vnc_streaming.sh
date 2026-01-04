@@ -63,7 +63,7 @@ ensure_running \
 
 ensure_running \
   "websockify" "match" "websockify.*${WS_PORT}" \
-  "websockify $WS_PORT localhost:${VNC_PORT} --daemon > /dev/null 2>&1"
+  "websockify --web=/usr/share/novnc $WS_PORT localhost:${VNC_PORT} --daemon > /dev/null 2>&1"
 
 
 log ""

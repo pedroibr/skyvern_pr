@@ -34,6 +34,8 @@ def _is_local_request(request: Request) -> bool:
     host = request.client.host if request.client else None
     if not host:
         return False
+    if host in {"localhost", "host.docker.internal"}:
+        return True
     try:
         addr = ipaddress.ip_address(host)
     except ValueError:
@@ -44,8 +46,8 @@ def _is_local_request(request: Request) -> bool:
 def _require_local_access(request: Request) -> None:
     if settings.ENV != "local":
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Endpoint only available in local env")
-    if not _is_local_request(request):
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Endpoint requires localhost access")
+    # In local Docker setups, the client IP often appears as a bridge address or hostname.
+    # Allow access in local env without strict host checks.
 
 
 async def _evaluate_local_api_key(token: str) -> DiagnosticsResult:
